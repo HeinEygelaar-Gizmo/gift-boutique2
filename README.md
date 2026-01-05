@@ -1,3 +1,4 @@
+
 # Merchandise Store Manager
 
 A modern web application for managing your merchandise store products with a beautiful, responsive interface.
