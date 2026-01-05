@@ -1,0 +1,16 @@
+{
+  "heineygelaar@gmail.com": {
+    "name": "Piet",
+    "email": "heineygelaar@gmail.com",
+    "phone": "0844101432",
+    "address": "11 Walnut Avenue, Breaunanda",
+    "password_hash": "scrypt:32768:8:1$Pvbtzhr4TrFlXuX0$45d2b3d0366acdb087db19ad338bed15c819714edf150e5e06255af2037149111d8b8d1723c4205499bdc1862790d9ad0b4c1a1928cbc68ad09dc2a6cdff94ed"
+  },
+  "piet@gmail.com": {
+    "name": "Piet",
+    "email": "piet@gmail.com",
+    "phone": "0844101432",
+    "address": "11 Walnut Avenue",
+    "password_hash": "scrypt:32768:8:1$jeBFeLhwwMXXZaXM$4af898ac71b60bac2da59ab77ef12d6a9fe6013c9fefe7abb8d64de452190af5887930e26de3e2f121d4e7275f8ada137a6543097aaf6b35f60258e12687cdf3"
+  }
+}

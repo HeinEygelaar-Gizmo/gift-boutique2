@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchandise Store Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-store"></i> Merchandise Store Manager</h1>
+                    <p class="subtitle">Manage your products with ease</p>
+                </div>
+                <div class="admin-controls">
+                    {% if is_admin %}
+                    <span class="admin-badge"><i class="fas fa-user-shield"></i> Admin Mode</span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                    {% elif customer %}
+                    <span class="customer-badge">
+                        <i class="fas fa-user"></i> {{ customer.name }}
+                    </span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                    {% else %}
+                    <a href="/register" class="btn btn-register">
+                        <i class="fas fa-user-plus"></i> Register
+                    </a>
+                    <a href="/customer-login" class="btn btn-customer-login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            {% for category in categories %}
+            <button class="tab-button {% if loop.first %}active{% endif %}"
+                    onclick="switchTab('{{ category }}')">
+                <i class="fas fa-tag"></i> {{ category }}
+            </button>
+            {% endfor %}
+        </div>
+
+        <!-- Tab Content Areas -->
+        {% for category in categories %}
+        <div id="{{ category }}" class="tab-content {% if loop.first %}active{% endif %}">
+            <div class="category-header">
+                <h2>{{ category }}</h2>
+                {% if is_admin %}
+                <button class="btn btn-primary" onclick="showAddProductModal('{{ category }}')">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+                {% endif %}
+            </div>
+
+            <div id="{{ category }}-products" class="products-grid">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="productForm" enctype="multipart/form-data">
+                <input type="hidden" id="productId" name="productId">
+                <input type="hidden" id="productCategory" name="category">
+
+                <div class="form-group">
+                    <label for="productName">
+                        <i class="fas fa-box"></i> Product Name
+                    </label>
+                    <input type="text" id="productName" name="name" required
+                           placeholder="Enter product name">
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">
+                        <i class="fas fa-money-bill-wave"></i> Price (ZAR)
+                    </label>
+                    <input type="text" id="productPrice" name="price" required
+                           placeholder="e.g., R299.99">
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">
+                        <i class="fas fa-align-left"></i> Description
+                    </label>
+                    <textarea id="productDescription" name="description" rows="4"
+                              placeholder="Enter product description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">
+                        <i class="fas fa-image"></i> Product Image
+                    </label>
+                    <div class="image-upload-area">
+                        <input type="file" id="productImage" name="image" accept="image/*"
+                               onchange="previewImage(event)">
+                        <div id="imagePreview" class="image-preview">
+                            <img id="previewImg" src="" alt="Image preview" style="display: none;">
+                            <div id="uploadPlaceholder" class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <p class="upload-hint">PNG, JPG, GIF up to 16MB</p>
+                            </div>
+                        </div>
+                        <button type="button" id="deleteImageBtn" class="btn btn-danger btn-small"
+                                onclick="deleteCurrentImage()" style="display: none;">
+                            <i class="fas fa-trash"></i> Delete Image
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Confirm Deletion</h2>
+                <span class="close" onclick="closeConfirmModal()">&times;</span>
+            </div>
+            <p id="confirmMessage">Are you sure you want to delete this product?</p>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imageLightbox" class="modal image-lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Product Image">
+            <div id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <script>
+        // Pass admin status to JavaScript
+        const IS_ADMIN = {{ 'true' if is_admin else 'false' }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

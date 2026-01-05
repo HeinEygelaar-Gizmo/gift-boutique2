@@ -1,0 +1,41 @@
+{
+  "Apparel": [
+    {
+      "id": "5f234e44-6a56-4dd4-82dd-fcf347d15c1a",
+      "name": "Dashboard cloth",
+      "price": "12",
+      "description": "Cover your dash",
+      "image": "f04286ad-8054-454a-9e2a-5f60e2a84f54_Screenshot_2025-09-10_144707.png"
+    },
+    {
+      "id": "dc32aa12-d3ce-46fc-bc83-3b4f25faa9d2",
+      "name": "Vatskoot",
+      "price": "300",
+      "description": "Om jou klere skoon te hou",
+      "image": "6c470f9b-cc0f-4e5d-a347-eec63718687d_Screenshot_2025-08-29_102952.png"
+    },
+    {
+      "id": "a15375e7-4f8a-44f8-a2ad-22ce4d017506",
+      "name": "Bed",
+      "price": "233",
+      "description": "Bed for sale",
+      "image": "25c5cf75-4e64-41d8-aecb-8e14b2a39996_Screenshot_2025-08-22_123404.png"
+    },
+    {
+      "id": "c110a019-ca9c-4f0c-9155-daa3219a7a74",
+      "name": "Door",
+      "price": "20",
+      "description": "door open",
+      "image": "bff37fc0-712c-4c28-8691-daffecf267ba_Screenshot_2025-09-19_104115.png"
+    },
+    {
+      "id": "b05d0666-1e15-48a0-928c-ffc0201668f4",
+      "name": "Basin",
+      "price": "34",
+      "description": "Basin with water",
+      "image": "ba52df49-2c9c-4b06-a971-6f418b927748_Screenshot_2025-08-22_121930.png"
+    }
+  ],
+  "Accessories": [],
+  "Gifts": []
+}
